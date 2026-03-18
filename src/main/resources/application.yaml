@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    # MySQL 서버 주소 (localhost:3306 뒤에 사용하는 DB 스키마 이름을 적으세요)
+    url: jdbc:mysql://localhost:3306/hateoasdb?serverTimezone=Asia/Seoul&useSSL=false&allowPublicKeyRetrieval=true
+
+    # MySQL 계정 정보
+    username: root
+    password: 1234
+
+    # MySQL 드라이버 클래스 (생략 가능하지만 명시하는 것이 좋습니다)
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA를 사용하신다면 아래 설정도 추가하는 것이 좋습니다.
+  jpa:
+    hibernate:
+      ddl-auto: update  # 테이블 자동 생성/수정 설정 (개발 단계에서만 사용)
+    show-sql: true      # 실행되는 SQL을 콘솔에 출력
+    properties:
+      hibernate:
+        format_sql: true # SQL을 보기 좋게 정렬
+
+  jwt:
+    secret: woorifisa-hateoas-study-spring-security-jwt-secret-key-64-bytes-long
+
+app:
+  swagger-url: http://localhost:8080/swagger-ui/index.html
